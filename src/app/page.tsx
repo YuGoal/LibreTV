@@ -168,28 +168,21 @@ function HomeContent() {
       <Header />
 
       <main className="relative flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-        {/* 首屏氛围渐变 */}
-        {!urlQuery && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-10"
-            style={{
-              background:
-                'radial-gradient(60% 60% at 50% 0%, rgba(35,173,229,0.10) 0%, rgba(35,173,229,0.03) 45%, transparent 75%)',
-            }}
-          />
-        )}
-
         {/* 搜索区 */}
-        <section className={cn('flex flex-col items-center', urlQuery ? 'mb-6' : 'mt-8 mb-8')}>
+        <section className={cn('flex flex-col items-center', urlQuery ? 'mb-6' : 'pt-14 sm:pt-20 pb-10 sm:pb-14')}>
           {!urlQuery && (
-            <header className="text-center mb-6">
-              <h1 className="text-4xl sm:text-5xl font-bold brand-gradient">LibreTV</h1>
+            <header className="text-center mb-9">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-faint mb-5">
+                免费 · 无广告 · 多源聚合
+              </p>
+              <h1 className="text-[42px] sm:text-[56px] font-semibold tracking-[-0.035em] leading-none brand-gradient">
+                LibreTV
+              </h1>
+              <p className="mt-4 text-sm text-muted">输入片名，在多个点播源中一次搜索</p>
             </header>
           )}
           {urlQuery && <h1 className="sr-only">LibreTV 视频搜索</h1>}
-          {/* 定位容器比胶囊宽一圈：浮层按它的宽度对齐，接缝处不会与胶囊边框错位 1px */}
-          <div ref={searchHistory.containerRef} className="relative w-full max-w-2xl">
+          <div ref={searchHistory.containerRef} className="relative w-full max-w-xl">
             <form
               className="w-full"
               onSubmit={(e) => {
@@ -197,20 +190,14 @@ function HomeContent() {
                 runSearch(input);
               }}
             >
-              {/* 输入框与搜索按钮合并为一个胶囊：内部无边框，焦点态由容器统一表达；
-                  下拉展开时改为「上圆下直」并隐去底边，与下方浮层拼成同一个面板 */}
+              {/* 单容器搜索框：焦点态由容器统一表达，内嵌主操作按钮 */}
               <div
                 className={cn(
-                  // 12px 圆角矩形（非胶囊）：收起态与展开态共用同一组上圆角，
-                  // 展开时输入框这部分形状完全不发生变化，上下圆角也与下拉保持一致；
-                  // 右侧与上下不留内边距，由搜索按钮拉伸填满、与搜索框边缘贴合
-                  'flex items-stretch min-h-12 pl-4 border',
-                  'transition-[background-color,border-color,border-radius] duration-200',
+                  'flex items-center h-12 pl-4 pr-1 rounded-xl border bg-surface',
+                  'transition-[border-color,box-shadow] duration-200',
                   searchHistory.visible
-                    ? // 展开时：外框（含上圆角）沿用输入框的聚焦样式不变，只把底边改为内部分隔线，
-                      // 使输入区在展开状态下仍是边界清晰的独立输入框，而非与列表糊成一片
-                      'rounded-t-xl rounded-b-none border-accent border-b-line bg-surface-raised'
-                    : 'rounded-xl border-line bg-chip focus-within:border-accent focus-within:ring-1 focus-within:ring-accent/40'
+                    ? 'border-accent/60 ring-1 ring-accent/20'
+                    : 'border-line focus-within:border-accent/60 focus-within:ring-1 focus-within:ring-accent/20'
                 )}
               >
                 <input
@@ -250,15 +237,9 @@ function HomeContent() {
                     <Icon name="close" className="w-4 h-4" />
                   </button>
                 )}
-                {/* 主操作按钮：贴合搜索框右端——右侧圆角跟随容器、左侧直角，展开时右下角
-                    跟着容器一起改直角；按压改用亮度反馈（缩放会让贴合边缘露出缝隙） */}
                 <button
                   type="submit"
-                  className={cn(
-                    'btn-primary shrink-0 px-4 font-medium transition-[background-color,filter] active:brightness-90',
-                    '!rounded-l-none',
-                    searchHistory.visible ? '!rounded-tr-xl !rounded-br-none' : '!rounded-r-xl'
-                  )}
+                  className="btn-primary shrink-0 h-10 px-4 rounded-lg"
                 >
                   <Icon name="search" className="w-4 h-4" />
                   搜索
@@ -287,12 +268,12 @@ function HomeContent() {
               <h2 className="text-sm text-muted">
                 “<span className="text-content">{urlQuery}</span>” 的搜索结果
                 {isSearching ? (
-                  <span className="text-faint">
+                  <span className="text-faint tabular-nums">
                     （已就绪 {streamedOutcomes.length}/{selectedSources.length} 个源…）
                   </span>
                 ) : (
                   searchQuery.data && (
-                    <span className="text-faint">
+                    <span className="text-faint tabular-nums">
                       （{groups.length} 部影片 · {list.length} 条结果{failures.length > 0 && `，${failures.length} 个源失败`}）
                     </span>
                   )
@@ -301,7 +282,7 @@ function HomeContent() {
             </div>
 
             {failures.length > 0 && (
-              <div className="mb-3 text-xs bg-chip rounded-lg px-3 py-2 flex flex-wrap gap-x-3 gap-y-1">
+              <div className="mb-3 text-xs border border-line/70 bg-surface/60 rounded-lg px-3 py-2 flex flex-wrap gap-x-3 gap-y-1">
                 <span className="text-faint">{isSearching ? '以下源暂时无响应：' : '部分点播源请求失败：'}</span>
                 {failures.map((f) => (
                   <span key={f.sourceKey} className={f.timedOut ? 'text-warning' : 'text-faint'}>
@@ -313,14 +294,14 @@ function HomeContent() {
             )}
 
             {disabledSources.length > 0 && (
-              <div className="mb-3 text-xs text-faint bg-chip rounded-lg px-3 py-2">
+              <div className="mb-3 text-xs text-faint border border-line/70 bg-surface/60 rounded-lg px-3 py-2">
                 {disabledSources.length} 个源因连续超时/失败已暂停参与搜索（临时停用的到期自动恢复，
                 长期停用的需在设置中手动恢复）：{disabledSources.map((key) => sourceName(key)).join('、')}
               </div>
             )}
 
             {offSubscriptionSources.length > 0 && (
-              <div className="mb-3 text-xs text-faint bg-chip rounded-lg px-3 py-2">
+              <div className="mb-3 text-xs text-faint border border-line/70 bg-surface/60 rounded-lg px-3 py-2">
                 {offSubscriptionSources.length} 个源所属的订阅已停用，未参与本次搜索（在设置 → 数据源订阅中可重新启用）：
                 {offSubscriptionSources.map((key) => sourceName(key)).join('、')}
               </div>
@@ -330,7 +311,7 @@ function HomeContent() {
               <NoSourceGuide hasSources={customAPIs.length > 0 || envSources.length > 0} />
             ) : list.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 items-start">
                   {visibleGroups.map((group) => (
                     <AggregatedCard
                       key={group.key}
@@ -387,8 +368,8 @@ function ResultsSkeleton() {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
       {Array.from({ length: 6 }).map((_, i) => (
         // 结构对齐真实结果卡（左侧缩略图 + 右侧文字块），避免占位与真实卡片形状不符
-        <div key={i} className="card flex h-28 overflow-hidden">
-          <div className="w-[105px] sm:w-[120px] shrink-0 bg-chip animate-pulse" />
+        <div key={i} className="card flex h-28">
+          <div className="w-[104px] sm:w-[116px] shrink-0 bg-chip animate-pulse" />
           <div className="flex-1 p-2.5 space-y-2">
             <div className="h-4 w-3/4 rounded bg-chip animate-pulse" />
             <div className="h-3 w-1/2 rounded bg-chip animate-pulse" />
@@ -403,7 +384,7 @@ function ResultsSkeleton() {
 /** 无点播源 / 未勾选点播源时的引导（替代旧版首屏静默空白） */
 function NoSourceGuide({ hasSources = false }: { hasSources?: boolean }) {
   return (
-    <div className="border border-dashed border-line rounded-xl p-10 text-center max-w-lg mx-auto">
+    <div className="border border-dashed border-line/80 bg-surface/40 rounded-2xl p-10 text-center max-w-lg mx-auto">
       <h3 className="text-content font-medium mb-2">{hasSources ? '尚未勾选点播源' : '先添加一个点播源'}</h3>
       <p className="text-sm text-muted leading-relaxed">
         {hasSources ? (

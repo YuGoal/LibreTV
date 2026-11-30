@@ -43,6 +43,10 @@ const config: Config = {
         'warning-solid': 'rgb(var(--c-warning-solid) / <alpha-value>)',
         'info-solid': 'rgb(var(--c-info-solid) / <alpha-value>)',
       },
+      boxShadow: {
+        soft: '0 1px 2px 0 rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.28)',
+        lift: '0 16px 48px -16px rgb(0 0 0 / 0.55)',
+      },
       keyframes: {
         'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
         'slide-up': {

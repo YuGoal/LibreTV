@@ -210,7 +210,7 @@ export function Drawer({
       {modal && (
         <div
           className={cn(
-            'absolute inset-0 bg-black/60 transition-opacity duration-200',
+            'absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-200',
             entered ? 'opacity-100' : 'opacity-0'
           )}
           onClick={closeOnOverlay ? onClose : undefined}
@@ -224,10 +224,10 @@ export function Drawer({
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          'absolute right-0 top-0 h-full w-full bg-surface-raised border-l border-line flex flex-col outline-none',
+          'absolute right-0 top-0 h-full w-full bg-surface-raised border-l border-line/70 flex flex-col outline-none',
           'transition-transform duration-200 ease-out',
           width,
-          !modal && 'pointer-events-auto shadow-2xl',
+          !modal && 'pointer-events-auto shadow-lift',
           // 小屏底部抽屉：占下半屏、贴底、顶部圆角，留出上半屏给画面
           mobileSheet &&
             'max-lg:inset-x-0 max-lg:top-auto max-lg:bottom-0 max-lg:h-auto max-lg:max-h-[60vh] max-lg:max-w-none max-lg:rounded-t-xl max-lg:border-t max-lg:border-l-0 max-lg:pb-[env(safe-area-inset-bottom)]',
@@ -254,25 +254,25 @@ export function Drawer({
             <span className="h-1 w-10 rounded-full bg-line" />
           </div>
         )}
-        <div className="shrink-0 px-4 py-2.5 border-b border-line flex items-center justify-between">
-          <h2 className="font-semibold text-content">{title}</h2>
+        <div className="shrink-0 h-14 px-5 border-b border-line/70 flex items-center justify-between">
+          <h2 className="text-[15px] font-semibold tracking-tight text-content">{title}</h2>
           <button
-            className="p-1.5 rounded-md text-muted hover:text-content hover:bg-hover transition-colors"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:text-content hover:bg-hover transition-colors"
             onClick={onClose}
             aria-label="关闭"
           >
             <Icon name="close" />
           </button>
         </div>
-        {subheader && <div className="shrink-0 px-4 py-2.5 border-b border-line bg-surface-raised">{subheader}</div>}
+        {subheader && <div className="shrink-0 px-5 py-2.5 border-b border-line/70 bg-surface-raised">{subheader}</div>}
         {/* 唯一滚动区：内容再长也只在这一层滚动，避免与列表内滚形成嵌套滚动 */}
         <div
           ref={contentRef}
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin px-4 pt-4 pb-6 max-lg:pt-3 max-lg:pb-3"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin px-5 pt-5 pb-6 max-lg:pt-3 max-lg:pb-3"
         >
           {children}
         </div>
-        {footer && <div className="shrink-0 border-t border-line bg-surface-raised px-4 py-3">{footer}</div>}
+        {footer && <div className="shrink-0 border-t border-line/70 bg-surface-raised px-5 py-3">{footer}</div>}
       </div>
     </div>
   );

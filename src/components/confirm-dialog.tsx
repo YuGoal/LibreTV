@@ -62,12 +62,12 @@ export function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 animate-fade-in" onClick={onCancel} aria-hidden />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-in" onClick={onCancel} aria-hidden />
       <div
         role="alertdialog"
         aria-modal="true"
         aria-label={title}
-        className="relative bg-surface-raised rounded-xl w-full max-w-sm shadow-2xl p-5 animate-slide-up"
+        className="relative bg-surface-raised rounded-2xl border border-line/70 w-full max-w-sm shadow-lift p-5 animate-slide-up"
       >
         <h2 className="text-base font-semibold text-content mb-2">{title}</h2>
         {message && <div className="text-sm text-muted leading-relaxed">{message}</div>}
@@ -79,7 +79,7 @@ export function ConfirmDialog({
             ref={confirmRef}
             className={cn(
               'btn text-sm text-white',
-              danger ? 'bg-danger hover:bg-danger-hover' : 'bg-accent hover:bg-accent-hover'
+              danger ? 'bg-danger-solid hover:opacity-90' : 'bg-accent hover:bg-accent-hover'
             )}
             onClick={onConfirm}
           >

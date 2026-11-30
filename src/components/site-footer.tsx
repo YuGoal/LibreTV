@@ -79,7 +79,7 @@ function UpdateTip({ update }: { update: UpstreamUpdate | null }) {
           : '正在检测更新…';
   if (!tip) return null;
   return (
-    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-chip px-2 py-1 text-faint shadow-sm group-hover:block">
+    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-line/70 bg-surface-raised px-2 py-1 text-faint shadow-soft group-hover:block">
       {tip}
     </span>
   );
@@ -90,8 +90,8 @@ export function SiteFooter() {
   const { version } = useAuth();
   const upstreamUpdate = useUpstreamUpdate(version);
   return (
-    <footer className="border-t border-line py-4">
-      <p className="text-center text-xs text-faint">
+    <footer className="border-t border-line/60 py-8">
+      <p className="text-center text-[11px] tracking-wide text-faint">
         <a
           href="https://github.com/LibreSpark/LibreTV"
           target="_blank"

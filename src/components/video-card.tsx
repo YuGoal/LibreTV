@@ -145,7 +145,7 @@ export function AggregatedCard({
   return (
     <div
       ref={inViewRef}
-      className={cn('card', !multi && 'hover:scale-[1.02] hover:shadow-md', multi && expanded && 'ring-1 ring-accent/40')}
+      className={cn('card hover:border-accent/35', multi && expanded && 'ring-1 ring-accent/30')}
     >
       {/* 不用 h-full：展开面板需要撑高卡片，等高裁切会让面板不可见 */}
       <div
@@ -162,7 +162,7 @@ export function AggregatedCard({
         }}
       >
         {showImg ? (
-          <div className="relative flex-shrink-0 w-[105px] sm:w-[120px] aspect-[2/3] bg-chip">
+          <div className="relative flex-shrink-0 w-[104px] sm:w-[116px] aspect-[2/3] bg-chip">
             <SmartImage
               url={group.pic}
               mode={imageProxyMode}
@@ -171,20 +171,20 @@ export function AggregatedCard({
               className="absolute inset-0 h-full w-full object-cover"
               onExhausted={() => setImgFailed(true)}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
             {multi && (
-              <span className="absolute top-1.5 left-1.5 tag bg-black/70 text-accent font-medium">
+              <span className="absolute top-1.5 left-1.5 tag bg-black/60 backdrop-blur-sm text-white/90 font-medium">
                 {group.items.length} 源
               </span>
             )}
           </div>
         ) : (
-          <div className="relative flex-shrink-0 w-[105px] sm:w-[120px] aspect-[2/3] bg-chip flex items-center justify-center">
+          <div className="relative flex-shrink-0 w-[104px] sm:w-[116px] aspect-[2/3] bg-chip flex items-center justify-center">
             <svg className="w-8 h-8 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 4v16m10-16v16M3 6a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6zm4 0a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1h-1a1 1 0 01-1-1V6zm8 0a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1h-1a1 1 0 01-1-1V6zm4 0a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1h-1a1 1 0 01-1-1V6z" />
             </svg>
             {multi && (
-              <span className="absolute top-1.5 left-1.5 tag bg-black/70 text-accent font-medium">
+              <span className="absolute top-1.5 left-1.5 tag bg-black/60 backdrop-blur-sm text-white/90 font-medium">
                 {group.items.length} 源
               </span>
             )}
@@ -197,9 +197,9 @@ export function AggregatedCard({
               {group.name}
             </h3>
             <div className="flex flex-wrap gap-1 mb-1.5">
-              {group.typeName && <span className="tag bg-accent/15 text-accent">{group.typeName}</span>}
-              {group.year && <span className="tag bg-purple-500/15 text-purple-600 dark:text-purple-300">{group.year}</span>}
-              {adult && <span className="tag bg-pink-500/15 text-pink-600 dark:text-pink-400">(18+)</span>}
+              {group.typeName && <span className="tag bg-chip/70 text-muted">{group.typeName}</span>}
+              {group.year && <span className="tag bg-chip/70 text-muted">{group.year}</span>}
+              {adult && <span className="tag bg-danger/10 text-danger">18+</span>}
               {/* 单源卡片没有展开列表，画质只能在这里露出；失败态可点重试 */}
               {singleKey && (
                 <QualityBadge
@@ -211,8 +211,8 @@ export function AggregatedCard({
             </div>
             <p className="text-xs text-muted line-clamp-2 mb-2">{group.remarks || '暂无介绍'}</p>
           </div>
-          <div className="flex items-center justify-between gap-1.5 mt-auto pt-1.5 border-t border-line">
-            <span className="tag bg-chip text-muted truncate max-w-[80%]">
+          <div className="flex items-center justify-between gap-1.5 mt-auto pt-1.5 border-t border-line/70">
+            <span className="text-[11px] text-faint truncate max-w-[80%]">
               {multi ? `${group.items.length} 个来源` : group.items[0].sourceName}
             </span>
             {multi && (
@@ -220,7 +220,7 @@ export function AggregatedCard({
                 {/* 收起态先给结论：最高画质比「N 个来源」更影响要不要点开 */}
                 {progress.best && (
                   <span
-                    className="tag bg-accent/15 text-accent font-medium"
+                    className="tag bg-accent/10 text-accent font-medium"
                     title={
                       progress.known < progress.total
                         ? `已探到 / 实测的最高画质（${progress.known}/${progress.total} 个来源已有结论）`
@@ -246,7 +246,7 @@ export function AggregatedCard({
       </div>
 
       {multi && expanded && (
-        <div className="border-t border-line p-2.5 animate-fade-in">
+        <div className="border-t border-line/70 p-2.5 animate-fade-in">
           <div className="flex items-baseline justify-between gap-2 mb-1.5">
             <p className="text-[10px] text-faint">
               选择来源
@@ -282,11 +282,11 @@ export function AggregatedCard({
                   tabIndex={0}
                   className={cn(
                     'group flex w-full min-w-0 items-center gap-2 rounded-lg border px-2.5 py-2',
-                    'text-xs transition-all cursor-pointer',
-                    'bg-chip hover:border-accent hover:bg-accent/10',
+                    'text-xs transition-colors cursor-pointer',
+                    'bg-transparent hover:border-accent/50 hover:bg-hover',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
-                    isBest ? 'border-accent/50' : 'border-line',
-                    item.isAdult && 'border-pink-500/30'
+                    isBest ? 'border-accent/40 bg-accent/[0.04]' : 'border-line/70',
+                    item.isAdult && 'border-danger/30'
                   )}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -340,7 +340,7 @@ export function VideoCard({ item, onClick }: { item: SearchResultItem; onClick: 
 
   return (
     <div
-      className="card cursor-pointer hover:scale-[1.02] hover:shadow-md h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      className="card cursor-pointer hover:border-accent/35 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -354,7 +354,7 @@ export function VideoCard({ item, onClick }: { item: SearchResultItem; onClick: 
     >
       <div className="flex h-full">
         {showImg ? (
-          <div className="relative flex-shrink-0 w-[105px] sm:w-[120px] aspect-[2/3] bg-chip">
+          <div className="relative flex-shrink-0 w-[104px] sm:w-[116px] aspect-[2/3] bg-chip">
             <SmartImage
               url={item.pic}
               mode={imageProxyMode}
@@ -363,10 +363,10 @@ export function VideoCard({ item, onClick }: { item: SearchResultItem; onClick: 
               className="h-full w-full object-cover"
               onExhausted={() => setImgFailed(true)}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
           </div>
         ) : (
-          <div className="flex-shrink-0 w-[105px] sm:w-[120px] aspect-[2/3] bg-chip flex items-center justify-center">
+          <div className="flex-shrink-0 w-[104px] sm:w-[116px] aspect-[2/3] bg-chip flex items-center justify-center">
             <svg className="w-8 h-8 text-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 4v16m10-16v16M3 6a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6zm4 0a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1h-1a1 1 0 01-1-1V6zm8 0a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1h-1a1 1 0 01-1-1V6zm4 0a1 1 0 011-1h1a1 1 0 011 1v12a1 1 0 01-1 1h-1a1 1 0 01-1-1V6z" />
             </svg>
@@ -379,13 +379,13 @@ export function VideoCard({ item, onClick }: { item: SearchResultItem; onClick: 
               {item.name}
             </h3>
             <div className="flex flex-wrap gap-1 mb-1.5">
-              {item.typeName && <span className="tag bg-accent/15 text-accent">{item.typeName}</span>}
-              {item.year && <span className="tag bg-purple-500/15 text-purple-600 dark:text-purple-300">{item.year}</span>}
+              {item.typeName && <span className="tag bg-chip/70 text-muted">{item.typeName}</span>}
+              {item.year && <span className="tag bg-chip/70 text-muted">{item.year}</span>}
             </div>
             <p className="text-xs text-muted line-clamp-2 mb-2">{formatRemarks(item.remarks) || '暂无介绍'}</p>
           </div>
-          <div className="flex items-center justify-between mt-auto pt-1.5 border-t border-line">
-            <span className="tag bg-chip text-muted truncate max-w-[80%]">{item.sourceName}</span>
+          <div className="flex items-center justify-between mt-auto pt-1.5 border-t border-line/70">
+            <span className="text-[11px] text-faint truncate max-w-[80%]">{item.sourceName}</span>
           </div>
         </div>
       </div>
@@ -402,7 +402,7 @@ export function DoubanCard({ item, onClick }: { item: { title: string; cover: st
 
   return (
     <div
-      className="card cursor-pointer hover:scale-[1.03] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      className="group relative cursor-pointer overflow-hidden rounded-xl bg-card ring-1 ring-line/60 transition-[box-shadow,background-color] duration-200 hover:ring-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -421,7 +421,7 @@ export function DoubanCard({ item, onClick }: { item: { title: string; cover: st
             mode={imageProxyMode}
             customProxy={customImageProxy}
             alt={item.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             onExhausted={() => setImgFailed(true)}
           />
         ) : (
@@ -432,13 +432,13 @@ export function DoubanCard({ item, onClick }: { item: { title: string; cover: st
           </div>
         )}
         {item.rating && (
-          <span className={cn('absolute top-1.5 right-1.5 tag bg-black/70 text-rating font-medium')}>
+          <span className={cn('absolute top-1.5 right-1.5 tag bg-black/55 backdrop-blur-sm text-rating font-medium')}>
             ★ {item.rating}
           </span>
         )}
       </div>
-      <div className="p-2">
-        <div className="text-xs font-medium text-content truncate" title={item.title}>
+      <div className="px-0.5 pt-2">
+        <div className="text-xs text-muted group-hover:text-content truncate transition-colors" title={item.title}>
           {item.title}
         </div>
       </div>

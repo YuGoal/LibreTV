@@ -123,7 +123,7 @@ export function Dropdown({
             'absolute right-0 top-full z-50 mt-1.5 min-w-full w-max max-h-60 overflow-y-auto py-1',
             // 窄屏限制宽度：按内容宽度 + nowrap 会把面板撑出手机视口
             'max-w-[calc(100vw-2rem)]',
-            'rounded-xl border border-line bg-surface-raised shadow-xl animate-fade-in'
+            'rounded-xl border border-line/70 bg-surface-raised shadow-lift animate-fade-in'
           )}
         >
           {options.map((o, i) => {

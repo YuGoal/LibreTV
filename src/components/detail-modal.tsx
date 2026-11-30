@@ -127,7 +127,7 @@ export function DetailModal({ item, onClose }: { item: SearchResultItem | null; 
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:overflow-y-auto bg-black/80 sm:py-10 px-0 sm:px-4 animate-fade-in"
+      className="fixed inset-0 z-[60] flex items-end sm:items-start justify-center sm:overflow-y-auto bg-black/75 backdrop-blur-sm sm:py-10 px-0 sm:px-4 animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -136,18 +136,18 @@ export function DetailModal({ item, onClose }: { item: SearchResultItem | null; 
         ref={panelRef}
         tabIndex={-1}
         // 手机：贴底全宽底部面板（顶部圆角 + 安全区）；平板/桌面：居中弹窗
-        className="bg-surface-raised rounded-t-2xl sm:rounded-xl w-full max-w-3xl shadow-2xl animate-slide-up outline-none max-h-[92dvh] sm:max-h-none flex flex-col"
+        className="bg-surface-raised rounded-t-2xl sm:rounded-2xl border border-line/70 w-full max-w-3xl shadow-lift animate-slide-up outline-none max-h-[92dvh] sm:max-h-none flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-label={`${item.name} 详情`}
       >
-        <div className="flex items-start justify-between gap-4 p-5 pb-3 border-b border-line shrink-0">
+        <div className="flex items-start justify-between gap-4 p-5 pb-3 border-b border-line/70 shrink-0">
           <div className="min-w-0">
             <h2 className="text-lg font-semibold text-content break-words">{item.name}</h2>
             <span className="text-sm text-faint">{item.sourceName}</span>
           </div>
           <button
-            className="p-1.5 rounded-md text-muted hover:text-content hover:bg-hover shrink-0"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:text-content hover:bg-hover shrink-0"
             onClick={onClose}
             aria-label="关闭"
           >
@@ -174,7 +174,7 @@ export function DetailModal({ item, onClose }: { item: SearchResultItem | null; 
                     // self-start 不能省：这一行是 flex（默认 align-items: stretch），
                     // 少了它海报会被信息列的高度拉变形，aspect-[2/3] 让位给拉伸高度，
                     // 手机与桌面同样中招（原实现的 self-center sm:self-start 就是干这个的）。
-                    className="w-20 sm:w-32 aspect-[2/3] object-cover rounded-lg bg-chip shrink-0 self-start"
+                    className="w-20 sm:w-32 aspect-[2/3] object-cover rounded-lg ring-1 ring-line/60 bg-chip shrink-0 self-start"
                     loading="eager"
                     onExhausted={() => setPosterFailed(true)}
                   />
@@ -224,7 +224,7 @@ export function DetailModal({ item, onClose }: { item: SearchResultItem | null; 
                       return (
                         <button
                           key={realIndex}
-                          className="btn-ghost btn-sm !px-1 text-center"
+                          className="h-9 rounded-lg border border-line/70 bg-surface text-xs text-muted tabular-nums text-center transition-colors hover:border-accent/50 hover:text-accent"
                           onClick={() => play(realIndex)}
                         >
                           {realIndex + 1}

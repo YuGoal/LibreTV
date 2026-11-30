@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/client-api';
 import { useAppStore } from '@/lib/store';
@@ -95,10 +95,11 @@ function DoubanView({ onPick }: { onPick: (title: string) => void }) {
 
   return (
     <section aria-label="影视推荐">
-      {!custom && (
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className="flex bg-chip rounded-lg p-0.5">
+      <RecommendHeader
+        subtitle={custom ? '自定义栏目' : '豆瓣热门 · 每日更新'}
+        right={
+          !custom ? (
+            <div className="flex bg-chip/80 border border-line/60 rounded-lg p-1">
               <TypeButton active={type === 'movie'} onClick={() => switchType('movie')}>
                 电影
               </TypeButton>
@@ -106,38 +107,24 @@ function DoubanView({ onPick }: { onPick: (title: string) => void }) {
                 剧集
               </TypeButton>
             </div>
-          </div>
-        </div>
-      )}
+          ) : undefined
+        }
+      />
 
       {custom ? (
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className="flex flex-wrap gap-2 mb-5">
           {categories.map((c) => (
-            <button
-              key={c.id}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs transition-colors',
-                c.id === activeId ? 'bg-accent text-on-accent' : 'bg-chip text-muted hover:text-content hover:bg-hover'
-              )}
-              onClick={() => selectCategory(c)}
-            >
+            <ChipButton key={c.id} active={c.id === activeId} onClick={() => selectCategory(c)}>
               {c.name}
-            </button>
+            </ChipButton>
           ))}
         </div>
       ) : (
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className="flex flex-wrap gap-2 mb-5">
           {tags.map((t) => (
-            <button
-              key={t}
-              className={cn(
-                'px-2.5 py-1 rounded-full text-xs transition-colors',
-                t === tag ? 'bg-accent text-on-accent' : 'bg-chip text-muted hover:text-content hover:bg-hover'
-              )}
-              onClick={() => setTag(t)}
-            >
+            <ChipButton key={t} active={t === tag} onClick={() => setTag(t)}>
               {t}
-            </button>
+            </ChipButton>
           ))}
         </div>
       )}
@@ -152,7 +139,7 @@ function DoubanView({ onPick }: { onPick: (title: string) => void }) {
       ) : items.length === 0 ? (
         <p className="text-center text-sm text-faint py-8">该分类暂无推荐内容</p>
       ) : (
-        <div data-recommendation-grid className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+        <div data-recommendation-grid className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-3 gap-y-5">
           {items.map((item) => (
             <DoubanCard key={item.id} item={item} onClick={() => onPick(item.title)} />
           ))}
@@ -196,7 +183,8 @@ function BangumiView({ onPick }: { onPick: (title: string) => void }) {
 
   return (
     <section aria-label="新番放送推荐">
-      <div className="flex flex-wrap gap-1.5 mb-4">
+      <RecommendHeader subtitle="Bangumi 每日放送" />
+      <div className="flex flex-wrap gap-2 mb-5">
         <ChipButton active={weekday === 'all'} onClick={() => setWeekday('all')}>
           全部
         </ChipButton>
@@ -212,7 +200,7 @@ function BangumiView({ onPick }: { onPick: (title: string) => void }) {
       ) : query.isLoading ? (
         <GridSkeleton />
       ) : (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-3 gap-y-5">
           {items.map((item) => (
             <DoubanCard key={item.id} item={item} onClick={() => onPick(item.title)} />
           ))}
@@ -244,7 +232,8 @@ function HotListView({ onPick }: { onPick: (title: string) => void }) {
 
   return (
     <section aria-label="影视榜单推荐">
-      <div className="flex flex-wrap gap-1.5 mb-4">
+      <RecommendHeader subtitle="影视热榜 · 实时数据" />
+      <div className="flex flex-wrap gap-2 mb-5">
         {HOT_LISTS.map((l) => (
           <ChipButton key={l.id} active={listId === l.id} onClick={() => setListId(l.id)}>
             {l.label}
@@ -257,7 +246,7 @@ function HotListView({ onPick }: { onPick: (title: string) => void }) {
       ) : query.isLoading ? (
         <GridSkeleton />
       ) : (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-3 gap-y-5">
           {items.map((item) => (
             <DoubanCard key={item.id} item={item} onClick={() => onPick(item.title)} />
           ))}
@@ -269,13 +258,26 @@ function HotListView({ onPick }: { onPick: (title: string) => void }) {
 
 function GridSkeleton() {
   return (
-    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-3 gap-y-5">
       {Array.from({ length: 16 }).map((_, i) => (
         <div key={i}>
-          <div className="aspect-[2/3] rounded-lg bg-chip animate-pulse" />
+          <div className="aspect-[2/3] rounded-xl bg-chip animate-pulse" />
           <div className="h-3 mt-2 rounded bg-chip animate-pulse" />
         </div>
       ))}
+    </div>
+  );
+}
+
+/** 推荐区统一区块头：左侧标题 + 数据源说明，右侧可放分段控件 */
+function RecommendHeader({ subtitle, right }: { subtitle: string; right?: ReactNode }) {
+  return (
+    <div className="flex items-end justify-between gap-3 mb-4">
+      <div className="min-w-0">
+        <h2 className="text-lg font-semibold tracking-tight text-content">推荐</h2>
+        <p className="text-xs text-faint mt-1 truncate">{subtitle}</p>
+      </div>
+      {right}
     </div>
   );
 }
@@ -284,8 +286,10 @@ function ChipButton({ active, onClick, children }: { active: boolean; onClick: (
   return (
     <button
       className={cn(
-        'px-2.5 py-1 rounded-full text-xs transition-colors',
-        active ? 'bg-accent text-on-accent' : 'bg-chip text-muted hover:text-content hover:bg-hover'
+        'inline-flex h-8 shrink-0 items-center rounded-full border px-3 text-xs transition-colors',
+        active
+          ? 'border-transparent bg-content text-page'
+          : 'border-line text-muted hover:bg-hover hover:text-content'
       )}
       onClick={onClick}
     >
@@ -297,7 +301,10 @@ function ChipButton({ active, onClick, children }: { active: boolean; onClick: (
 function TypeButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
-      className={cn('px-3.5 py-1.5 rounded-md text-sm transition-colors', active ? 'bg-accent text-on-accent' : 'text-muted hover:text-content')}
+      className={cn(
+        'h-7 rounded-md px-3.5 text-xs transition-colors',
+        active ? 'bg-hover text-content shadow-sm' : 'text-muted hover:text-content'
+      )}
       onClick={onClick}
       aria-pressed={active}
     >

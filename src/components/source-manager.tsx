@@ -171,7 +171,7 @@ function TabRow<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn('flex w-full gap-1', variant === 'primary' && 'p-0.5 bg-chip rounded-lg')}
+      className={cn('flex w-full gap-1', variant === 'primary' && 'p-1 bg-chip/80 border border-line/60 rounded-lg')}
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
@@ -195,7 +195,7 @@ function TabRow<T extends string>({
               variant === 'primary'
                 ? cn(
                     'px-2 py-1.5 text-xs',
-                    active ? 'bg-surface-raised text-accent font-medium shadow-sm' : 'text-muted hover:text-content'
+                    active ? 'bg-hover text-content font-medium shadow-sm' : 'text-muted hover:text-content'
                   )
                 : cn(
                     'px-2.5 py-1 text-xs',
@@ -465,7 +465,7 @@ function VodSourceRow({
 
   if (editing) {
     return (
-      <li className="bg-card rounded-lg p-3">
+      <li className="bg-card rounded-xl border border-line/60 p-3">
         <SourceForm visible initial={api} onCancel={onCancelEdit} onSubmit={onUpdate} />
       </li>
     );
@@ -474,7 +474,7 @@ function VodSourceRow({
   return (
     <li
       className={cn(
-        'bg-card rounded-lg p-3 transition-colors hover:bg-hover/50',
+        'bg-card rounded-xl border border-line/60 p-3 transition-colors hover:border-accent/30 hover:bg-hover/40',
         // 未勾选 = 不参与搜索：整行淡显，长列表里才能一眼扫出哪些没启用
         !selected && 'opacity-70'
       )}
@@ -1174,7 +1174,7 @@ function SourceSubscriptions() {
               <li
                 key={sub.url}
                 className={cn(
-                  'bg-card rounded-lg p-3 transition-colors hover:bg-hover/50',
+                  'bg-card rounded-xl border border-line/60 p-3 transition-colors hover:border-accent/30 hover:bg-hover/40',
                   // 与源列表的「未勾选」用同一套停用观感：淡显 + 徽章说明
                   sub.enabled === false && 'opacity-70'
                 )}
@@ -1487,7 +1487,7 @@ function SourceForm({
       <label className="flex items-center gap-2 text-xs text-muted">
         <input
           type="checkbox"
-          className="h-3.5 w-3.5 accent-pink-500"
+          className="h-3.5 w-3.5 accent-danger"
           checked={isAdult}
           onChange={(e) => setIsAdult(e.target.checked)}
         />

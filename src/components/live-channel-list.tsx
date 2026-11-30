@@ -310,31 +310,33 @@ export function LiveChannelList({ channels, groups, currentUrl, onSelect, onFilt
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* 视图 tab */}
-      <div className="flex items-center gap-1 px-3 pt-2.5 pb-2 border-b border-line shrink-0">
-        {(
-          [
-            ['all', `全部${channels.length ? ` ${channels.length}` : ''}`],
-            ['fav', `收藏${liveFavorites.length ? ` ${liveFavorites.length}` : ''}`],
-            ['recent', '最近'],
-          ] as [View, string][]
-        ).map(([v, label]) => (
-          <button
-            key={v}
-            className={cn(
-              'px-2.5 py-1 rounded-md text-xs transition-colors',
-              view === v ? 'bg-accent/10 text-accent font-medium' : 'text-muted hover:text-content hover:bg-hover'
-            )}
-            onClick={() => setView(v)}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="flex items-center px-3 pt-2.5 pb-2 border-b border-line/70 shrink-0">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-chip/80 border border-line/60">
+          {(
+            [
+              ['all', `全部${channels.length ? ` ${channels.length}` : ''}`],
+              ['fav', `收藏${liveFavorites.length ? ` ${liveFavorites.length}` : ''}`],
+              ['recent', '最近'],
+            ] as [View, string][]
+          ).map(([v, label]) => (
+            <button
+              key={v}
+              className={cn(
+                'px-2.5 h-7 rounded-md text-xs transition-colors',
+                view === v ? 'bg-hover text-content font-medium shadow-sm' : 'text-muted hover:text-content'
+              )}
+              onClick={() => setView(v)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* 搜索 + 排序 */}
       <div className="px-3 py-2 shrink-0 flex items-center gap-1.5">
         <input
-          className="input w-full !py-1.5 text-xs"
+          className="input w-full !h-8 text-xs"
           placeholder="搜索频道 / tvg-id / 分组..."
           value={keyword}
           maxLength={60}
@@ -414,7 +416,7 @@ export function LiveChannelList({ channels, groups, currentUrl, onSelect, onFilt
               className={cn(
                 'shrink-0 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap transition-colors border',
                 aliveFilter === 'green'
-                  ? 'bg-accent text-on-accent border-accent'
+                  ? 'bg-content text-page border-transparent'
                   : 'bg-chip text-muted border-line hover:text-content hover:bg-hover'
               )}
               onClick={() => setAliveFilter((v) => (v === 'green' ? 'off' : 'green'))}
@@ -426,7 +428,7 @@ export function LiveChannelList({ channels, groups, currentUrl, onSelect, onFilt
               className={cn(
                 'shrink-0 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap transition-colors border',
                 aliveFilter === 'ok'
-                  ? 'bg-accent text-on-accent border-accent'
+                  ? 'bg-content text-page border-transparent'
                   : 'bg-chip text-muted border-line hover:text-content hover:bg-hover'
               )}
               onClick={() => setAliveFilter((v) => (v === 'ok' ? 'off' : 'ok'))}
@@ -533,7 +535,7 @@ function GroupRow({
       type="button"
       aria-expanded={expanded}
       className={cn(
-        'w-full flex items-center gap-2 px-2 py-2 rounded-md text-left transition-colors',
+        'w-full flex items-center gap-2 px-2 py-2 rounded-lg text-left transition-colors',
         expanded ? 'bg-accent/10' : 'hover:bg-hover',
         cursor && 'ring-1 ring-accent/70'
       )}
@@ -616,8 +618,8 @@ const ChannelRow = memo(function ChannelRow({
           键盘操作由外层列表容器的 ↑↓ 导航提供 */}
       <div
         className={cn(
-          'group flex items-center gap-2.5 px-2 py-2 rounded-md cursor-pointer transition-colors relative',
-          active ? 'bg-accent/10' : 'hover:bg-hover',
+          'group flex items-center gap-2.5 px-2 py-2 rounded-lg cursor-pointer transition-colors relative',
+          active ? 'bg-hover' : 'hover:bg-hover',
           cursor && 'ring-1 ring-accent/70'
         )}
         onClick={() => onSelect(channel)}
@@ -630,7 +632,7 @@ const ChannelRow = memo(function ChannelRow({
           )}
         />
         {/* 台标 */}
-        <div className="w-7 h-7 shrink-0 rounded bg-chip flex items-center justify-center overflow-hidden">
+        <div className="w-7 h-7 shrink-0 rounded-md bg-chip flex items-center justify-center overflow-hidden">
           {logo && !logoFailed ? (
             <SmartImage
               url={logo}

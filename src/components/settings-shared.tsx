@@ -51,7 +51,7 @@ export function SectionTitle({ title, hint, extra }: { title: string; hint?: str
   return (
     <div className="flex items-center justify-between gap-2 mb-2.5">
       <div className="min-w-0">
-        <h3 className="text-sm font-semibold text-content">{title}</h3>
+        <h3 className="text-sm font-semibold tracking-tight text-content">{title}</h3>
         {hint && <p className="text-[11px] text-faint truncate">{hint}</p>}
       </div>
       {extra}
@@ -100,7 +100,7 @@ export function Switch({
       aria-label={label}
       title={title ?? label}
       className={cn(
-        'relative h-[22px] w-10 shrink-0 rounded-full transition-colors duration-200',
+        'relative h-5 w-9 shrink-0 rounded-full transition-colors duration-200',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
         checked ? 'bg-accent' : 'bg-chip ring-1 ring-inset ring-line'
       )}
@@ -108,8 +108,8 @@ export function Switch({
     >
       <span
         className={cn(
-          'absolute left-[2px] top-[2px] h-[18px] w-[18px] rounded-full bg-white shadow-sm transition-transform duration-200 ease-out',
-          checked ? 'translate-x-[18px]' : 'translate-x-0'
+          'absolute left-[2px] top-[2px] h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ease-out',
+          checked ? 'translate-x-4' : 'translate-x-0'
         )}
       />
     </button>
@@ -168,7 +168,7 @@ export function SearchInput({
         className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-faint pointer-events-none"
       />
       <input
-        className="input w-full !pl-8 !py-1.5 text-xs"
+        className="input w-full !pl-8 !h-8 text-xs"
         aria-label={placeholder ?? '搜索'}
         value={value}
         onChange={(e) => onChange(e.target.value)}

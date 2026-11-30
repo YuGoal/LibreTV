@@ -42,11 +42,14 @@ export function Header({ showSearch = false }: { showSearch?: boolean }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-2 sm:gap-3">
-          <Link href="/" aria-label="LibreTV 首页" className="flex items-center shrink-0">
+      <header className="sticky top-0 z-40 bg-page/80 backdrop-blur-xl border-b border-line/70">
+        <div className="max-w-6xl mx-auto px-4 h-[60px] flex items-center gap-2 sm:gap-3">
+          <Link href="/" aria-label="LibreTV 首页" className="flex items-center gap-2 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon-512.png" alt="LibreTV" className="w-7 h-7 rounded-lg" />
+            <img src="/icons/icon-512.png" alt="" className="w-7 h-7 rounded-lg ring-1 ring-line/60" />
+            <span className="text-[15px] font-semibold tracking-[-0.01em] text-content">
+              Libre<span className="text-accent">TV</span>
+            </span>
           </Link>
 
           {showSearch && (
@@ -59,12 +62,7 @@ export function Header({ showSearch = false }: { showSearch?: boolean }) {
             >
               <div ref={searchHistory.containerRef} className="relative">
                 <input
-                  className={cn(
-                    'input w-full h-9',
-                    // 展开时：上圆角与外框沿用聚焦样式，底边改为内部分隔线，与下拉拼成同一面板
-                    searchHistory.visible &&
-                      'rounded-b-none border-accent border-b-line bg-surface-raised focus-visible:ring-0'
-                  )}
+                  className="input w-full h-9"
                   aria-label="搜索影片"
                   placeholder="搜索影片..."
                   value={query}
@@ -148,7 +146,7 @@ export function Header({ showSearch = false }: { showSearch?: boolean }) {
         {menuOpen && (
           <nav
             aria-label="主菜单"
-            className="sm:hidden border-t border-line bg-surface/95 backdrop-blur px-3 py-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] animate-fade-in"
+            className="sm:hidden border-t border-line/70 bg-page/95 backdrop-blur-xl px-3 py-2 pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] animate-fade-in"
           >
             {/* 直播页顶栏有搜索框（<sm 隐藏）：这里补一个入口，进了直播页再搜频道 */}
             <div className="grid grid-cols-2 gap-1.5">
@@ -196,8 +194,10 @@ function HeaderLink({ href, active, children }: { href: string; active: boolean;
     <Link
       href={href}
       className={cn(
-        'px-2.5 py-1.5 rounded-md text-sm transition-colors',
-        active ? 'text-content bg-hover' : 'text-muted hover:text-content'
+        'relative px-2.5 py-1.5 rounded-lg text-sm transition-colors',
+        active
+          ? 'text-content after:absolute after:inset-x-2.5 after:-bottom-[3px] after:h-px after:bg-accent'
+          : 'text-muted hover:text-content'
       )}
     >
       {children}
@@ -219,7 +219,7 @@ function IconButton({
 }) {
   return (
     <button
-      className="p-2 rounded-md text-muted hover:text-content hover:bg-hover transition-colors"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:text-content hover:bg-hover transition-colors"
       title={label}
       aria-label={label}
       aria-expanded={expanded}

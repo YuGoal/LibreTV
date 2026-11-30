@@ -37,12 +37,12 @@ export function useToast(): ToastContextValue {
   return useContext(ToastContext);
 }
 
-// 用实心底色（-solid，深一档）：保证白字对比度达标（普通语义色配白字仅 2-3:1）
-const TYPE_STYLES: Record<ToastType, string> = {
-  error: 'bg-danger-solid',
-  success: 'bg-success-solid',
-  info: 'bg-info-solid',
-  warning: 'bg-warning-solid',
+// 中性浮卡 + 状态色圆点：避免高饱和实心底色带来的廉价感
+const TYPE_DOT: Record<ToastType, string> = {
+  error: 'bg-danger',
+  success: 'bg-success',
+  info: 'bg-info',
+  warning: 'bg-warning',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -85,15 +85,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             // 读屏可见：错误用 alert（立即朗读），其余用 status（礼貌播报）
             role={t.type === 'error' ? 'alert' : 'status'}
             className={cn(
-              'px-4 py-2.5 rounded-lg shadow-lg text-white text-sm max-w-md animate-slide-up',
-              'flex items-center gap-3 pointer-events-auto',
-              TYPE_STYLES[t.type]
+              'px-4 py-2.5 rounded-xl border border-line/70 bg-surface-raised shadow-lift text-content text-sm max-w-md animate-slide-up',
+              'flex items-center gap-3 pointer-events-auto'
             )}
           >
-            <span>{t.message}</span>
+            <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', TYPE_DOT[t.type])} aria-hidden />
+            <span className="min-w-0">{t.message}</span>
             {t.action && (
               <button
-                className="shrink-0 font-medium underline underline-offset-2 hover:opacity-80 transition-opacity"
+                className="shrink-0 font-medium text-accent underline underline-offset-2 hover:opacity-80 transition-opacity"
                 onClick={() => {
                   dismiss(t.id);
                   t.action?.onClick();
