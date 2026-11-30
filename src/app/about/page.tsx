@@ -10,9 +10,9 @@ export default function AboutPage() {
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-14 space-y-12">
         <section>
           <p className="text-[11px] uppercase tracking-[0.22em] text-faint mb-3">About</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-content mb-4">关于 LibreTV</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-content mb-4">关于 BuBuTV</h1>
           <p className="text-sm text-muted leading-7">
-            LibreTV 是一个免费的在线视频搜索与观看平台。输入片名即可在多个点播源中聚合搜索，
+            BuBuTV 是一个免费的在线视频搜索与观看平台。输入片名即可在多个点播源中聚合搜索，
             无需注册、无内嵌广告、不存储任何视频文件。所有播放内容均来自第三方公开接口。
           </p>
         </section>

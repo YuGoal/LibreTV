@@ -176,12 +176,12 @@ function HomeContent() {
                 免费 · 无广告 · 多源聚合
               </p>
               <h1 className="text-[42px] sm:text-[56px] font-semibold tracking-[-0.035em] leading-none brand-gradient">
-                LibreTV
+                BuBuTV
               </h1>
               <p className="mt-4 text-sm text-muted">输入片名，在多个点播源中一次搜索</p>
             </header>
           )}
-          {urlQuery && <h1 className="sr-only">LibreTV 视频搜索</h1>}
+          {urlQuery && <h1 className="sr-only">BuBuTV 视频搜索</h1>}
           <div ref={searchHistory.containerRef} className="relative w-full max-w-xl">
             <form
               className="w-full"
@@ -391,7 +391,7 @@ function NoSourceGuide({ hasSources = false }: { hasSources?: boolean }) {
           <>点击右上角「设置」，勾选要参与搜索的点播源后重新搜索。</>
         ) : (
           <>
-            LibreTV 不内置任何采集站。点击右上角「设置 → 添加 API」，填入一个
+            BuBuTV 不内置任何采集站。点击右上角「设置 → 添加 API」，填入一个
             Apple CMS 采集站地址（如 <code className="text-accent text-xs">https://example.com/api.php/provide/vod</code>），
             勾选后即可开始搜索。
           </>

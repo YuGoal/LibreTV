@@ -44,11 +44,11 @@ export function Header({ showSearch = false }: { showSearch?: boolean }) {
     <>
       <header className="sticky top-0 z-40 bg-page/80 backdrop-blur-xl border-b border-line/70">
         <div className="max-w-6xl mx-auto px-4 h-[60px] flex items-center gap-2 sm:gap-3">
-          <Link href="/" aria-label="LibreTV 首页" className="flex items-center gap-2 shrink-0">
+          <Link href="/" aria-label="BuBuTV 首页" className="flex items-center gap-2 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-512.png" alt="" className="w-7 h-7 rounded-lg ring-1 ring-line/60" />
             <span className="text-[15px] font-semibold tracking-[-0.01em] text-content">
-              Libre<span className="text-accent">TV</span>
+              BuBu<span className="text-accent">TV</span>
             </span>
           </Link>
 
